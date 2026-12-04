@@ -56,7 +56,7 @@ export default function ReviewForm({
   return (
     <form ref={formRef} onSubmit={onSubmit} className="space-y-4">
       <div>
-        <label className="mb-1 block text-sm font-medium">Nama</label>
+        <label className="mb-1 block text-sm font-medium">Name</label>
         <input name="nama" required maxLength={100} className={inp} />
       </div>
 
@@ -79,7 +79,7 @@ export default function ReviewForm({
       {current && current.programs.length > 0 && (
         <div key={`maj-${faculty}`}>
           <label className="mb-1 block text-sm font-medium">Major / Program</label>
-          <input name="major" list="programs" required placeholder="Ketik untuk mencari" className={inp} />
+          <input name="major" list="programs" required placeholder="type" className={inp} />
           <datalist id="programs">
             {current.programs.map(p => <option key={p} value={p} />)}
           </datalist>
@@ -93,7 +93,7 @@ export default function ReviewForm({
             name="subject"
             list="subjects"
             required
-            placeholder="Ketik nama atau kode subject untuk mencari"
+            placeholder="type name or subject code"
             className={inp}
           />
           <datalist id="subjects">
@@ -105,7 +105,7 @@ export default function ReviewForm({
       <div>
         <label className="mb-1 block text-sm font-medium">Rating</label>
         <select name="rating" required defaultValue="" className={inp}>
-          <option value="" disabled>Pilih rating</option>
+          <option value="" disabled>choose rating</option>
           {[5, 4, 3, 2, 1].map(n => (
             <option key={n} value={n}>{n} - {RATING_TEXT[n]}</option>
           ))}
@@ -123,9 +123,9 @@ export default function ReviewForm({
       <button
         type="submit"
         disabled={sending}
-        className="rounded-md bg-[#7a9a5f] px-5 py-2 font-semibold text-white disabled:opacity-60"
+        className="rounded-md bg-[#ff9900] px-5 py-2 font-semibold text-white disabled:opacity-60"
       >
-        {sending ? "Mengirim..." : "Kirim Review"}
+        {sending ? "Sending your review..." : "Submit"}
       </button>
 
       {msg && (
