@@ -8,22 +8,28 @@ import calculateGpa from "@/calculateGpa";
 import Link from "next/link";
 
 export default function Home() {
-  const [terms, setTerms] = useState<Term[]>(() => {
+  const [terms, setTerms] = useState<Term[]>([
+    { subjects: [{ name: "", mark: "", credit: "" }] },
+  ]);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
     try {
       const dataJson = localStorage.getItem("data");
       if (dataJson) {
-        return JSON.parse(dataJson);
+        setTerms(JSON.parse(dataJson));
       }
     } catch (e) {
       console.error(e);
     }
-
-    return [{ subjects: [{ name: "", mark: "", credit: "" }] }];
-  });
+    setLoaded(true);
+  }, []);
 
   useEffect(() => {
-    localStorage.setItem("data", JSON.stringify(terms));
-  }, [terms]);
+    if (loaded) {
+      localStorage.setItem("data", JSON.stringify(terms));
+    }
+  }, [terms, loaded]);
 
   const updateSubjects = (index: number, subjects: Subject[]) => {
     const newTerms = [...terms];
