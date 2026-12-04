@@ -18,6 +18,7 @@ export async function POST(req: Request) {
     });
     const vj = await v.json();
     if (!vj.success) {
+      console.log("TURNSTILE_FAIL", JSON.stringify(vj));
       return NextResponse.json({ error: "Verifikasi captcha gagal. Silakan coba lagi." }, { status: 400 });
     }
 
