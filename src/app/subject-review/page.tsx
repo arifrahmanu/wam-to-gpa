@@ -37,6 +37,8 @@ export default async function Page() {
         </div>
         <Link
           href="/subject-review/write"
+          target="_blank"
+          rel="noopener noreferrer"
           className="rounded-md bg-[#ff9900] px-6 py-3 font-bold text-[#0e0e33] transition hover:brightness-110"
         >
           Write Review
