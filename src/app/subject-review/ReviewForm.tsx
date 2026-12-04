@@ -69,7 +69,7 @@ export default function ReviewForm({
           onChange={e => setFaculty(e.target.value)}
           className={inp}
         >
-          <option value="">Pilih faculty</option>
+          <option value="">choose faculty</option>
           {faculties.map(f => (
             <option key={f.faculty} value={f.faculty}>{f.faculty}</option>
           ))}
