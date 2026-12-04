@@ -27,8 +27,12 @@ export async function loadOptions(): Promise<FacultyOpt[]> {
     const o = map.get(cell(r, 0)); const label = cell(r, 3);
     if (o && label) o.subjects.add(label);
   });
-  return [...map.entries()]
-    .map(([faculty, o]) => ({ faculty, programs: [...o.programs], subjects: [...o.subjects] }))
+  return Array.from(map.entries())
+    .map(([faculty, o]) => ({
+      faculty,
+      programs: Array.from(o.programs),
+      subjects: Array.from(o.subjects),
+    }))
     .filter(o => o.programs.length || o.subjects.length);
 }
 
