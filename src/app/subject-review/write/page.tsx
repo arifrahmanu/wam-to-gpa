@@ -3,6 +3,9 @@ import { loadOptions } from "../../../lib/subjectReview";
 import ReviewForm from "../ReviewForm";
 
 export const dynamic = "force-dynamic";
+export const metadata = {
+  title: "Write Review",
+};
 
 export default async function WritePage() {
   const faculties = await loadOptions();
