@@ -2,6 +2,9 @@ import { loadOptions, loadReviews, type ReviewRow } from "../../lib/subjectRevie
 import ReviewForm from "./ReviewForm";
 
 export const dynamic = "force-dynamic";
+export const metadata = {
+  title: "LUnA Subject Review",
+};
 
 const fmtDate = (iso: string) => {
   const d = new Date(iso);
