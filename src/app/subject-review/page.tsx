@@ -2,6 +2,9 @@ import Link from "next/link";
 import { loadReviews, type ReviewRow } from "../../lib/subjectReview";
 
 export const dynamic = "force-dynamic";
+export const metadata = {
+  title: "LUnA Subject Review",
+};
 
 const fmtDate = (iso: string) => {
   const d = new Date(iso);
